@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A small collaborative starter website for DahDoh.">
+  <title>DahDoh — Make something good</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <nav class="nav">
+      <a class="brand" href="#" aria-label="DahDoh home"><span class="brand-mark">D</span> dahdoh</a>
+      <a class="nav-link" href="#about">About</a>
+    </nav>
+
+    <section class="hero">
+      <p class="eyebrow"><span class="status-dot"></span> A little project, just getting started</p>
+      <h1>Good things<br><span>start somewhere.</span></h1>
+      <p class="intro">Welcome to DahDoh. This is our shared starting point — a simple site we'll shape together, one idea at a time.</p>
+      <a class="button" href="#about">Explore the page <span aria-hidden="true">↗</span></a>
+      <div class="hero-note" aria-hidden="true"><span>01</span><span class="note-line"></span><span>LET'S BUILD</span></div>
+    </section>
+
+    <section class="about" id="about">
+      <div>
+        <p class="eyebrow">THE BEGINNING</p>
+        <h2>Built together.<br>Made to grow.</h2>
+      </div>
+      <div class="about-copy">
+        <p>DahDoh is a shared workspace for ideas and experiments. The first version is intentionally small, so we can focus on learning the workflow and building from a clean foundation.</p>
+        <button class="message-button" id="helloButton" type="button">Say hello <span aria-hidden="true">→</span></button>
+        <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <footer><span>© <span id="year"></span> DahDoh</span><span>Made with curiosity.</span></footer>
+  </main>
+</body>
+</html>
