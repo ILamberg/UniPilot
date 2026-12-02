@@ -1,0 +1,25 @@
+-- Additive upgrade. Existing accounts, academic records, and transactions are untouched.
+ALTER TABLE students ADD COLUMN academicYear INTEGER NOT NULL DEFAULT 1;
+ALTER TABLE students ADD COLUMN studyField TEXT NOT NULL DEFAULT 'computer-science';
+ALTER TABLE students ADD COLUMN location TEXT NOT NULL DEFAULT '';
+ALTER TABLE students ADD COLUMN careerInterests TEXT NOT NULL DEFAULT '';
+ALTER TABLE companies ADD COLUMN verificationStatus TEXT NOT NULL DEFAULT 'unverified';
+ALTER TABLE companies ADD COLUMN registrationDetails TEXT NOT NULL DEFAULT '';
+ALTER TABLE university_news ADD COLUMN source TEXT NOT NULL DEFAULT '';
+ALTER TABLE university_news ADD COLUMN priority TEXT NOT NULL DEFAULT 'normal';
+ALTER TABLE university_news ADD COLUMN verified INTEGER NOT NULL DEFAULT 0;
+CREATE TABLE IF NOT EXISTS access_requests (id TEXT PRIMARY KEY,userId TEXT NOT NULL REFERENCES users(id),kind TEXT NOT NULL,universityId TEXT REFERENCES universities(id),details TEXT NOT NULL DEFAULT '',status TEXT NOT NULL DEFAULT 'pending',createdAt TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS curriculum_versions (id TEXT PRIMARY KEY,universityId TEXT NOT NULL REFERENCES universities(id),majorId TEXT REFERENCES majors(id),label TEXT NOT NULL,sourceUrl TEXT NOT NULL DEFAULT '',verified INTEGER NOT NULL DEFAULT 0,createdBy TEXT NOT NULL REFERENCES users(id),createdAt TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS curriculum_requirements (id TEXT PRIMARY KEY,versionId TEXT NOT NULL REFERENCES curriculum_versions(id),courseCode TEXT NOT NULL,title TEXT NOT NULL,credits INTEGER NOT NULL DEFAULT 0,prerequisites TEXT NOT NULL DEFAULT '[]');
+CREATE TABLE IF NOT EXISTS video_progress (userId TEXT NOT NULL REFERENCES users(id),videoId TEXT NOT NULL,completed INTEGER NOT NULL DEFAULT 0,notes TEXT NOT NULL DEFAULT '',bookmarked INTEGER NOT NULL DEFAULT 0,updatedAt TEXT NOT NULL,PRIMARY KEY(userId,videoId));
+CREATE TABLE IF NOT EXISTS action_items (id TEXT PRIMARY KEY,userId TEXT NOT NULL REFERENCES users(id),kind TEXT NOT NULL,title TEXT NOT NULL,reason TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'saved',scheduledAt TEXT,createdAt TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS interview_invitations (id TEXT PRIMARY KEY,applicationId TEXT NOT NULL REFERENCES applications(id),employerId TEXT NOT NULL REFERENCES users(id),studentId TEXT NOT NULL REFERENCES users(id),scheduledAt TEXT NOT NULL,message TEXT NOT NULL DEFAULT '',createdAt TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS partnerships (id TEXT PRIMARY KEY,tenant TEXT NOT NULL,universityId TEXT NOT NULL REFERENCES universities(id),companyId TEXT NOT NULL REFERENCES companies(id),kind TEXT NOT NULL,title TEXT NOT NULL,description TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'proposed',createdBy TEXT NOT NULL REFERENCES users(id),createdAt TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS university_calendar (id TEXT PRIMARY KEY,universityId TEXT NOT NULL REFERENCES universities(id),title TEXT NOT NULL,startsAt TEXT NOT NULL,endsAt TEXT,source TEXT NOT NULL DEFAULT '',verified INTEGER NOT NULL DEFAULT 0,createdBy TEXT NOT NULL REFERENCES users(id));
+CREATE TABLE IF NOT EXISTS portfolio_links (id TEXT PRIMARY KEY,userId TEXT NOT NULL REFERENCES users(id),kind TEXT NOT NULL,label TEXT NOT NULL,url TEXT NOT NULL,createdAt TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS coupons (code TEXT PRIMARY KEY,percentOff INTEGER NOT NULL,expiresAt TEXT,status TEXT NOT NULL DEFAULT 'active');
+CREATE TABLE IF NOT EXISTS invoice_records (id TEXT PRIMARY KEY,paymentId TEXT NOT NULL REFERENCES payments(id),userId TEXT NOT NULL REFERENCES users(id),number TEXT NOT NULL,issuedAt TEXT NOT NULL,amount REAL NOT NULL,currency TEXT NOT NULL DEFAULT 'USD',provider TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS video_progress_user ON video_progress(userId);
+CREATE INDEX IF NOT EXISTS action_items_user ON action_items(userId,status);
+CREATE INDEX IF NOT EXISTS access_requests_status ON access_requests(status);
+CREATE INDEX IF NOT EXISTS partnerships_tenant ON partnerships(tenant,status);
